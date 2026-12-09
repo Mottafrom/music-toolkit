@@ -1,0 +1,30 @@
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.controls-panel, .fretboard-panel, .info-card { padding: 20px; }
+.controls-panel { margin-bottom: 17px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.panel-heading h2, .info-card h2 { font-size: 16px; margin: 6px 0 0; letter-spacing: -.02em; }
+.eyebrow { margin: 0; }
+.text-button { border: 0; background: transparent; color: #8ebfe8; font-size: 11px; padding: 7px; }
+.control-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.field { display: grid; gap: 8px; color: #94a1b2; font-size: 10px; font-weight: 650; }
+.field select { width: 100%; background: #101620; color: #e0e8f2; border: 1px solid #303c4c; border-radius: 8px; padding: 11px 10px; outline: none; font-size: 11px; min-width: 0; }
+.field select:focus { border-color: var(--accent); }
+.view-options { display: flex; align-items: center; gap: 13px; }
+.toggle-label { color: #a8b3c1; display: flex; align-items: center; gap: 7px; font-size: 10px; white-space: nowrap; }
+.toggle-label input { accent-color: var(--accent-strong); }
+.icon-button { width: 31px; height: 31px; border: 1px solid #354253; color: #a9cdeb; background: #1c2836; border-radius: 8px; font-size: 17px; }
+.info-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 17px; margin-top: 17px; }
+.note-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+.note-pill { min-width: 39px; text-align: center; padding: 9px 11px; border-radius: 8px; background: #202b39; color: #dce8f4; font-size: 12px; font-weight: 750; }
+.note-pill.root { background: #57452c; color: #ffd28c; }
+.formula { font-size: 20px; letter-spacing: .06em; color: #a8d5f8; margin: 18px 0 9px; }
+.muted-copy { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 0; }
+@media (max-width: 950px) { .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+  .controls-panel, .fretboard-panel, .info-card { padding: 15px; }
+  .panel-heading { align-items: flex-start; }
+  .fretboard-heading { flex-direction: column; }
+  .info-grid { grid-template-columns: 1fr; }
+  .view-options { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 390px) { .control-grid { grid-template-columns: 1fr; } }

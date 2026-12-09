@@ -1,0 +1,20 @@
+.fretboard-scroll { overflow-x: auto; padding: 8px 2px 13px; }
+.fretboard { --fret-count: 12; min-width: 790px; display: grid; grid-template-columns: 43px repeat(var(--fret-count), minmax(47px, 1fr)); position: relative; padding: 26px 0 24px; background: linear-gradient(180deg, #4a3326, #33241d 50%, #241b18); border: 1px solid #71523a; border-radius: 8px; box-shadow: inset 0 0 24px #100c0a; }
+.fret-number { position: absolute; top: 7px; transform: translateX(-50%); color: #d0b99e; font-size: 9px; }
+.string-label { display: grid; place-items: center; color: #f0d8b6; font-size: 10px; font-weight: 800; z-index: 2; }
+.fret-cell { height: 39px; position: relative; display: grid; place-items: center; border-right: 2px solid #c2c5c3; z-index: 1; }
+.fret-cell::before { content: ""; position: absolute; left: -1px; right: -1px; top: 50%; height: var(--string-width, 1px); background: linear-gradient(90deg, #d3d3ca, #777d7d); box-shadow: 0 1px 2px #100c0a; z-index: -1; }
+.fret-cell:last-child { border-right: 0; }
+.note-marker { width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 800; color: #f3f6fa; background: #46586a; border: 1px solid #a0b1c2; box-shadow: 0 2px 5px #100b08; transition: opacity .15s, transform .15s; }
+.note-marker.root { background: var(--root); color: #2a2015; border-color: #ffe0a8; }
+.note-marker.in-scale { background: #277d70; border-color: #8ed6c5; }
+.note-marker.outside { opacity: .18; background: #66717d; }
+.note-marker.hidden { visibility: hidden; }
+.fret-cell.open-string { border-right: 2px solid #d1d1c8; }
+.fret-cell.open-string .note-marker { transform: scale(.92); }
+.fretboard-legend { display: flex; gap: 20px; flex-wrap: wrap; padding-top: 12px; color: #95a1b0; font-size: 10px; }
+.fretboard-legend span { display: flex; align-items: center; gap: 7px; }
+.legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #66717d; }
+.legend-dot.root { background: var(--root); }
+.legend-dot.scale { background: #277d70; }
+.legend-dot.muted { background: #66717d; opacity: .5; }

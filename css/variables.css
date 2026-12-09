@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1016;
+  --sidebar: #10141c;
+  --panel: #151b25;
+  --panel-2: #1b2330;
+  --line: #273140;
+  --text: #edf2f8;
+  --muted: #8c98a9;
+  --accent: #71b7f2;
+  --accent-strong: #398fd2;
+  --root: #f0b75e;
+  --scale: #68b8a2;
+  --radius: 15px;
+}

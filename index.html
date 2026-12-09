@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Music Toolkit — consulta interativa de teoria musical e braço da guitarra.">
+  <title>Music Toolkit — Fretboard Explorer</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/fretboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Music Toolkit início">
+        <span class="brand-mark">♫</span>
+        <span><strong>MUSIC TOOLKIT</strong><small>MUSICAL KNOWLEDGE SYSTEM</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link active" href="#fretboard"><span>⌗</span> Fretboard</a>
+        <a class="nav-link" href="#scales"><span>◉</span> Scales <em>Em breve</em></a>
+        <a class="nav-link" href="#chords"><span>♬</span> Chords <em>Em breve</em></a>
+        <a class="nav-link" href="#theory"><span>◈</span> Music Theory <em>Em breve</em></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <div><strong>Versão 0.1</strong><small>Primeiro protótipo</small></div>
+        </div>
+        <p>Feito para estudar, consultar e entender música.</p>
+      </div>
+    </aside>
+
+    <main class="main-content" id="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><span>WORKSPACE</span><b>/</b> GUITAR</div>
+        <div class="topbar-right"><span class="online-dot"></span> LOCAL WORKSPACE</div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">GUITAR TOOL</p>
+          <h1>Fretboard Explorer</h1>
+          <p class="subtitle">Explore notas, afinações e escalas ao longo do braço.</p>
+        </div>
+        <div class="tuning-chip"><span class="status-dot"></span> GUITAR · 6 STRINGS</div>
+      </section>
+
+      <section class="panel controls-panel" aria-labelledby="controls-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CONFIGURAÇÃO</p><h2 id="controls-title">Sua consulta</h2></div>
+          <button class="text-button" id="reset-button" type="button">Restaurar padrão ↺</button>
+        </div>
+        <div class="control-grid">
+          <label class="field"><span>Tônica</span>
+            <select id="root-select">
+              <option value="C">C · Dó</option><option value="C#">C# · Dó sustenido</option>
+              <option value="D">D · Ré</option><option value="D#">D# · Ré sustenido</option>
+              <option value="E" selected>E · Mi</option><option value="F">F · Fá</option>
+              <option value="F#">F# · Fá sustenido</option><option value="G">G · Sol</option>
+              <option value="G#">G# · Sol sustenido</option><option value="A">A · Lá</option>
+              <option value="A#">A# · Lá sustenido</option><option value="B">B · Si</option>
+            </select>
+          </label>
+          <label class="field"><span>Escala</span>
+            <select id="scale-select">
+              <option value="all">Todas as notas</option>
+              <option value="major">Maior (Jônica)</option>
+              <option value="minor" selected>Menor natural (Eólica)</option>
+              <option value="minorPentatonic">Pentatônica menor</option>
+              <option value="majorPentatonic">Pentatônica maior</option>
+              <option value="blues">Blues</option>
+              <option value="dorian">Dórico</option>
+              <option value="phrygian">Frígio</option>
+              <option value="lydian">Lídio</option>
+              <option value="mixolydian">Mixolídio</option>
+              <option value="locrian">Lócrio</option>
+            </select>
+          </label>
+          <label class="field"><span>Afinação</span>
+            <select id="tuning-select">
+              <option value="standard" selected>E Standard · E A D G B E</option>
+              <option value="dropD">Drop D · D A D G B E</option>
+              <option value="halfStepDown">Eb Standard · Eb Ab Db Gb Bb Eb</option>
+            </select>
+          </label>
+          <label class="field"><span>Casas</span>
+            <select id="fret-count">
+              <option value="12" selected>12 casas</option>
+              <option value="15">15 casas</option>
+              <option value="22">22 casas</option>
+              <option value="24">24 casas</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel fretboard-panel">
+        <div class="panel-heading fretboard-heading">
+          <div><p class="eyebrow">VISUALIZAÇÃO INTERATIVA</p><h2>Braço da guitarra</h2></div>
+          <div class="view-options">
+            <label class="toggle-label"><input type="checkbox" id="scale-only"> <span>Somente notas da escala</span></label>
+            <button class="icon-button" id="show-all" type="button" title="Mostrar todas as notas" aria-label="Mostrar todas as notas">◎</button>
+          </div>
+        </div>
+        <div class="fretboard-scroll">
+          <div id="fretboard" class="fretboard" role="img" aria-label="Braço horizontal da guitarra com notas musicais"></div>
+        </div>
+        <div class="fretboard-legend">
+          <span><i class="legend-dot root"></i> Tônica</span>
+          <span><i class="legend-dot scale"></i> Nota da escala</span>
+          <span><i class="legend-dot muted"></i> Fora da escala</span>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <article class="panel info-card">
+          <p class="eyebrow">NOTAS IDENTIFICADAS</p>
+          <h2 id="scale-title">Mi menor natural</h2>
+          <div class="note-list" id="note-list"></div>
+        </article>
+        <article class="panel info-card">
+          <p class="eyebrow">FÓRMULA INTERVALAR</p>
+          <h2>Estrutura da escala</h2>
+          <p class="formula" id="formula">1 · 2 · ♭3 · 4 · 5 · ♭6 · ♭7</p>
+          <p class="muted-copy" id="semitones">Distâncias: 2 · 1 · 2 · 2 · 1 · 2 · 2 semitons</p>
+        </article>
+      </section>
+
+      <footer class="footer"><span>MUSIC TOOLKIT</span><span>ESTUDE A MÚSICA POR DENTRO.</span></footer>
+    </main>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
