@@ -30,7 +30,7 @@
       <div class="sidebar-bottom">
         <div class="sidebar-note">
           <span class="status-dot"></span>
-          <div><strong>Versão 0.1</strong><small>Primeiro protótipo</small></div>
+          <div><strong>Versão 0.2</strong><small>Braço interativo</small></div>
         </div>
         <p>Feito para estudar, consultar e entender música.</p>
       </div>
@@ -46,7 +46,7 @@
         <div>
           <p class="eyebrow">GUITAR TOOL</p>
           <h1>Fretboard Explorer</h1>
-          <p class="subtitle">Explore notas, afinações e escalas ao longo do braço.</p>
+          <p class="subtitle">Selecione notas, compare oitavas e explore relações com a escala.</p>
         </div>
         <div class="tuning-chip"><span class="status-dot"></span> GUITAR · 6 STRINGS</div>
       </section>
@@ -104,17 +104,39 @@
         <div class="panel-heading fretboard-heading">
           <div><p class="eyebrow">VISUALIZAÇÃO INTERATIVA</p><h2>Braço da guitarra</h2></div>
           <div class="view-options">
+            <label class="mode-field">Seleção
+              <select id="selection-mode" aria-label="Modo de seleção">
+                <option value="single" selected>Única</option>
+                <option value="multiple">Múltipla</option>
+              </select>
+            </label>
             <label class="toggle-label"><input type="checkbox" id="scale-only"> <span>Somente notas da escala</span></label>
+            <button class="text-button" id="clear-selection" type="button">Limpar seleção</button>
             <button class="icon-button" id="show-all" type="button" title="Mostrar todas as notas" aria-label="Mostrar todas as notas">◎</button>
           </div>
         </div>
         <div class="fretboard-scroll">
-          <div id="fretboard" class="fretboard" role="img" aria-label="Braço horizontal da guitarra com notas musicais"></div>
+          <div id="fretboard" class="fretboard" role="group" aria-label="Braço horizontal interativo da guitarra"></div>
         </div>
         <div class="fretboard-legend">
           <span><i class="legend-dot root"></i> Tônica</span>
           <span><i class="legend-dot scale"></i> Nota da escala</span>
           <span><i class="legend-dot muted"></i> Fora da escala</span>
+          <span><i class="legend-dot selected-legend"></i> Selecionada</span>
+          <span><i class="legend-dot octave-legend"></i> Mesma nota em outras oitavas</span>
+        </div>
+      </section>
+
+      <section class="panel selection-panel" aria-live="polite" aria-labelledby="selection-title">
+        <div class="selection-heading">
+          <div><p class="eyebrow">DETALHES DA SELEÇÃO</p><h2 id="selection-title">Nota selecionada</h2></div>
+          <span class="selection-count" id="selected-count">0 posições</span>
+        </div>
+        <div class="selection-details">
+          <div class="selected-note-card"><span>NOTA</span><strong id="selected-note">Nenhuma nota selecionada</strong></div>
+          <div><span>POSIÇÃO</span><strong id="selected-position">Clique em uma nota no braço para ver os detalhes.</strong></div>
+          <div><span>INTERVALO</span><strong id="selected-interval">—</strong></div>
+          <div><span>RELAÇÃO COM A ESCALA</span><strong id="selected-scale-status">—</strong></div>
         </div>
       </section>
 

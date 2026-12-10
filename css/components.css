@@ -28,3 +28,19 @@
   .view-options { width: 100%; justify-content: space-between; }
 }
 @media (max-width: 390px) { .control-grid { grid-template-columns: 1fr; } }
+.mode-field { display: grid; gap: 5px; color: #94a1b2; font-size: 10px; font-weight: 650; }
+.mode-field select { background: #101620; color: #e0e8f2; border: 1px solid #303c4c; border-radius: 8px; padding: 7px 9px; font-size: 10px; }
+.selection-panel { padding: 18px 20px; margin-top: 17px; }
+.selection-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+.selection-heading h2 { font-size: 15px; margin: 5px 0 0; }
+.selection-count { color: #9bb6d0; font-size: 10px; background: #202b39; border-radius: 20px; padding: 6px 9px; }
+.selection-details { display: grid; grid-template-columns: .7fr 1fr 1fr 1.4fr; gap: 12px; }
+.selection-details > div { display: grid; align-content: start; gap: 7px; min-width: 0; padding: 12px; border: 1px solid var(--line); background: #111822; border-radius: 9px; }
+.selection-details span { color: #8290a2; font-size: 9px; font-weight: 750; letter-spacing: .1em; }
+.selection-details strong { color: #e1eaf4; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.selected-note-card strong { color: #f0c477; font-size: 23px; }
+.legend-dot.selected-legend { background: #f0b75e; box-shadow: 0 0 0 2px #fff0c955; }
+.legend-dot.octave-legend { background: #9b83e8; }
+@media (max-width: 950px) { .selection-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .selection-panel { padding: 15px; } .view-options { flex-wrap: wrap; } .selection-details { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 390px) { .selection-details { grid-template-columns: 1fr; } }
