@@ -40,3 +40,25 @@ Ferramenta de consulta musical desenvolvida com HTML, CSS e JavaScript puro. O p
 5. Avaliar futuramente um banco de dados e sincronização entre dispositivos.
 
 > Observação: a versão atual utiliza sustenidos como grafia padrão. A representação enarmônica com bemóis será uma melhoria futura.
+
+
+## v0.3 — Metronome
+
+O metrônomo flutuante agora possui motor de áudio com Web Audio API e agendamento antecipado de cliques usando o relógio do `AudioContext`.
+
+- Play/Pause e interrupção completa ao fechar o painel.
+- BPM de 40 a 240, com atualização durante a execução.
+- Compassos 2/4, 3/4, 4/4 e 6/8.
+- Acento sonoro na primeira batida do compasso.
+- Subdivisões em semínimas, colcheias, semicolcheias e tercinas.
+- Indicador visual sincronizado com o pulso.
+- Tap Tempo calculado a partir dos últimos toques.
+- Preferências armazenadas no `localStorage`.
+
+No compasso 6/8, o metrônomo considera dois pulsos principais por compasso e destaca visualmente as posições 1 e 4. O navegador pode solicitar a ativação do áudio no primeiro clique em Iniciar.
+
+
+### Ajuste de compasso 6/8
+- O metrônomo agora percorre as seis colcheias: 1, 2, 3, 4, 5, 6.
+- Os pulsos principais são 1 e 4; o primeiro recebe acento forte e o quarto recebe acento secundário.
+- No 6/8, o BPM representa os dois pulsos principais (semínimas pontuadas).

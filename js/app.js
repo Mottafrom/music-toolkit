@@ -1,3 +1,4 @@
+import { initMetronome } from "./modules/metronome/index.js";
 import { TUNINGS } from "./data/tunings.js";
 import { SCALES } from "./data/scales-data.js";
 import { renderFretboard, getIntervalLabel } from "./modules/fretboard.js";
@@ -134,3 +135,6 @@ elements.showAll.addEventListener("click", () => {
 });
 
 updateApp();
+
+// Inicializa o painel flutuante do metrônomo.
+initMetronome();

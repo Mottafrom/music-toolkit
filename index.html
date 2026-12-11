@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/fretboard.css">
+  <link rel="stylesheet" href="css/metronome.css">
 </head>
 <body>
   <div class="app-shell">
@@ -157,6 +158,59 @@
       <footer class="footer"><span>MUSIC TOOLKIT</span><span>ESTUDE A MÚSICA POR DENTRO.</span></footer>
     </main>
   </div>
+  <div class="metronome-widget" id="metronome-widget">
+    <button class="metronome-launcher" id="metronome-launcher" type="button" aria-expanded="false" aria-controls="metronome-panel">
+      <span class="metronome-launcher-icon" aria-hidden="true">♩</span>
+      <span>Metrônomo</span>
+    </button>
+
+    <section class="metronome-panel" id="metronome-panel" aria-labelledby="metronome-title" hidden>
+      <header class="metronome-panel-header">
+        <div>
+          <p class="eyebrow">FERRAMENTA DE ESTUDO</p>
+          <h2 id="metronome-title">Metrônomo</h2>
+        </div>
+        <button class="metronome-close" id="metronome-close" type="button" aria-label="Fechar metrônomo" title="Fechar">×</button>
+      </header>
+
+      <div class="metronome-tempo">
+        <label for="metronome-bpm">VELOCIDADE</label>
+        <div class="metronome-bpm-value"><output id="metronome-bpm-output" for="metronome-bpm">120</output><span>BPM</span></div>
+        <input id="metronome-bpm" type="range" min="40" max="240" step="1" value="120">
+        <div class="metronome-range"><span>40</span><span>240</span></div>
+      </div>
+
+      <div class="metronome-options">
+        <label class="field" for="metronome-meter"><span>Compasso</span>
+          <select id="metronome-meter">
+            <option value="2/4">2/4</option>
+            <option value="3/4">3/4</option>
+            <option value="4/4" selected>4/4</option>
+            <option value="6/8">6/8</option>
+          </select>
+        </label>
+        <label class="field" for="metronome-subdivision"><span>Subdivisão</span>
+          <select id="metronome-subdivision">
+            <option value="quarter" selected>Semínimas</option>
+            <option value="eighth">Colcheias</option>
+            <option value="sixteenth">Semicolcheias</option>
+            <option value="triplet">Tercinas</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="metronome-beats" id="metronome-beats" aria-label="Indicador visual das batidas">
+        <span class="metronome-beat active">1</span><span class="metronome-beat">2</span>
+        <span class="metronome-beat">3</span><span class="metronome-beat">4</span>
+      </div>
+      <div class="metronome-actions">
+        <button class="metronome-tap" id="metronome-tap" type="button">TAP TEMPO</button>
+        <button class="metronome-start" id="metronome-start" type="button">▶ Iniciar</button>
+      </div>
+      <p class="metronome-stage-note" id="metronome-stage-note">Pronto para começar. No compasso 6/8, o pulso considera dois tempos principais.</p>
+    </section>
+  </div>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
