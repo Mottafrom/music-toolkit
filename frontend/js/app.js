@@ -4,6 +4,8 @@ import { SCALES } from "./data/scales-data.js";
 import { renderFretboard, getIntervalLabel } from "./modules/fretboard.js";
 import { updateScaleInfo } from "./modules/scales.js";
 import { noteAt, noteIndex } from "./data/notes.js";
+import { DEFAULT_PREFERENCES } from "./config/defaults.js";
+import { readMetronomeSettings, applyMetronomeSettings, watchMetronome } from "./modules/metronome-prefs.js";
 
 const elements = {
   root: document.querySelector("#root-select"),
@@ -29,6 +31,40 @@ const elements = {
 
 const selectedPositions = new Map();
 let selectionMode = "single";
+
+// Gancho do backend: começa vazio e só é substituído se o backend carregar com sucesso.
+let notifyBackend = () => {};
+
+// Lê o estado atual dos controles (usado para salvar preferências e favoritos).
+function getPreferences() {
+  return {
+    root: elements.root.value,
+    scaleId: elements.scale.value,
+    tuningId: elements.tuning.value,
+    fretCount: Number(elements.frets.value),
+    scaleOnly: elements.scaleOnly.checked,
+    selectionMode,
+    metronome: readMetronomeSettings()
+  };
+}
+
+// Aplica preferências nos controles e re-renderiza (usado ao restaurar, sincronizar ou abrir um favorito).
+function applyPreferences(prefs) {
+  elements.root.value = prefs.root;
+  elements.scale.value = prefs.scaleId;
+  elements.tuning.value = prefs.tuningId;
+  elements.frets.value = String(prefs.fretCount);
+  elements.scaleOnly.checked = prefs.scaleOnly;
+  elements.selectionMode.value = prefs.selectionMode;
+  selectionMode = prefs.selectionMode;
+  if (selectionMode === "single" && selectedPositions.size > 1) {
+    const last = [...selectedPositions.entries()].at(-1);
+    selectedPositions.clear();
+    selectedPositions.set(last[0], last[1]);
+  }
+  applyMetronomeSettings(prefs.metronome); // ignorado se for nulo ou se o metrônomo estiver tocando
+  updateApp();
+}
 
 function renderSelectionDetails() {
   const selected = [...selectedPositions.values()];
@@ -99,6 +135,7 @@ function updateApp() {
     { selectedPositions: new Set(selectedPositions.keys()), onNoteClick: handleNoteClick }
   );
   renderSelectionDetails();
+  notifyBackend();
 }
 
 [elements.root, elements.scale, elements.tuning, elements.frets, elements.scaleOnly]
@@ -120,11 +157,11 @@ elements.clearSelection.addEventListener("click", () => {
 });
 
 elements.reset.addEventListener("click", () => {
-  elements.root.value = "E";
-  elements.scale.value = "minor";
-  elements.tuning.value = "standard";
-  elements.frets.value = "12";
-  elements.scaleOnly.checked = false;
+  elements.root.value = DEFAULT_PREFERENCES.root;
+  elements.scale.value = DEFAULT_PREFERENCES.scaleId;
+  elements.tuning.value = DEFAULT_PREFERENCES.tuningId;
+  elements.frets.value = String(DEFAULT_PREFERENCES.fretCount);
+  elements.scaleOnly.checked = DEFAULT_PREFERENCES.scaleOnly;
   selectedPositions.clear();
   updateApp();
 });
@@ -138,3 +175,14 @@ updateApp();
 
 // Inicializa o painel flutuante do metrônomo.
 initMetronome();
+
+// Avisa o backend quando o usuário mexe no metrônomo (BPM, compasso, subdivisão ou Tap Tempo).
+// Precisa vir DEPOIS do initMetronome(), para o código do metrônomo atualizar a tela primeiro.
+watchMetronome(() => notifyBackend());
+
+// Conta, favoritos e sincronização: carregados de forma dinâmica e isolada.
+// Se falhar (sem internet, Supabase não configurado, erro no CDN), o braço e o metrônomo seguem iguais.
+import("./session.js")
+  .then(({ initBackend }) => initBackend({ getPreferences, applyPreferences }))
+  .then(api => { notifyBackend = api.notifyPreferencesChange; })
+  .catch(error => console.warn("[backend] indisponível; usando apenas o modo local.", error));

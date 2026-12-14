@@ -1,0 +1,10 @@
+{
+  "name": "music-toolkit",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "Music Toolkit — interface em frontend/ e Supabase em backend/. O package.json existe só para rodar os testes (npm test); o app em si não usa build.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
