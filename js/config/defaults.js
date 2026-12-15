@@ -1,7 +1,8 @@
 // Fonte ÚNICA dos valores padrão do app.
-// A tela (app.js) e a validação (backend/js/utils/validators.js) leem daqui.
+// Antes, estes valores estavam duplicados no HTML (selected) e no botão
+// "Restaurar padrão". Agora o app.js e o backend leem daqui.
 
-// Metrônomo (mesmos valores e limites de frontend/js/modules/metronome/index.js).
+// Metrônomo (mesmos valores e limites de js/modules/metronome/index.js).
 export const DEFAULT_METRONOME = Object.freeze({ bpm: 120, meter: "4/4", subdivision: "quarter" });
 export const METRONOME_LIMITS = Object.freeze({ bpmMin: 40, bpmMax: 240 });
 export const METRONOME_METERS = Object.freeze(["2/4", "3/4", "4/4", "6/8"]);

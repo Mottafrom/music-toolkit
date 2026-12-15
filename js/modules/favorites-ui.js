@@ -2,8 +2,8 @@
 // Conversa SOMENTE com o cache local (favorites-store); a sincronização acontece por baixo.
 // Todo texto vindo de dados (título, tipo) entra via textContent — nunca innerHTML —
 // para que um favorito adulterado não consiga injetar HTML/script.
-import * as store from "../../../backend/js/services/favorites-store.js";
-import { FAVORITE_TYPES, getFavoriteType } from "../../../backend/js/utils/favorite-types.js";
+import * as store from "../services/favorites-store.js";
+import { FAVORITE_TYPES, getFavoriteType } from "../utils/favorite-types.js";
 
 export function createFavoritesUI({ toggleButton, listEl, countEl, hintEl, getConfig, applyConfig }) {
   const currentFavorite = () => FAVORITE_TYPES.scale.build(getConfig());

@@ -5,8 +5,8 @@
 // fechar com Esc e acessibilidade para leitores de tela, sem biblioteca.
 // O HTML abaixo é ESTÁTICO (sem dados de usuário); tudo que vem de dados
 // (e-mail, nome) é inserido com textContent/value.
-import { validateEmail, validatePassword, validateUsername, validateDisplayName } from "../../../backend/js/utils/validators.js";
-import { translateAuthError, translateDbError } from "../../../backend/js/utils/errors.js";
+import { validateEmail, validatePassword, validateUsername, validateDisplayName } from "../utils/validators.js";
+import { translateAuthError, translateDbError } from "../utils/errors.js";
 
 const TEMPLATE = `
 <div class="dialog-card">
@@ -17,7 +17,7 @@ const TEMPLATE = `
   <p class="dialog-message" role="alert" hidden></p>
 
   <p class="muted-copy" data-view="unavailable" hidden>
-    O servidor ainda não está configurado. Preencha <code>backend/js/config/supabase-config.js</code>
+    O servidor ainda não está configurado. Preencha <code>js/config/supabase-config.js</code>
     com a URL e a chave pública do seu projeto Supabase (veja o arquivo <code>SETUP-SUPABASE.md</code>).
     Enquanto isso o app funciona normalmente, salvando tudo só neste aparelho.
   </p>

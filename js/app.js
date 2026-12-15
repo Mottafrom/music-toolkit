@@ -180,9 +180,9 @@ initMetronome();
 // Precisa vir DEPOIS do initMetronome(), para o código do metrônomo atualizar a tela primeiro.
 watchMetronome(() => notifyBackend());
 
-// Conta, favoritos e sincronização: carregados de forma dinâmica e isolada.
-// Se falhar (sem internet, Supabase não configurado, erro no CDN), o braço e o metrônomo seguem iguais.
-import("./session.js")
+// Backend (Supabase): carregado de forma dinâmica e isolada. Se falhar por qualquer motivo
+// (sem internet, não configurado, erro no CDN), o app segue funcionando exatamente como antes.
+import("./backend.js")
   .then(({ initBackend }) => initBackend({ getPreferences, applyPreferences }))
   .then(api => { notifyBackend = api.notifyPreferencesChange; })
   .catch(error => console.warn("[backend] indisponível; usando apenas o modo local.", error));

@@ -1,6 +1,6 @@
 // Ponte entre o METRÔNOMO e o sistema de preferências (backend).
 //
-// O metrônomo (modules/metronome/) não é alterado por esta ponte. Ela usa só a tela dele:
+// O metrônomo (js/modules/metronome/) NÃO foi alterado. Esta ponte usa só a tela dele:
 //   • LER:     lê os valores dos controles (#metronome-bpm, -meter, -subdivision);
 //   • APLICAR: preenche os controles e dispara os MESMOS eventos que o usuário dispararia
 //              ("input" / "change"), então o código do metrônomo atualiza áudio, indicadores

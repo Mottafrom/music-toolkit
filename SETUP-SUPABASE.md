@@ -17,26 +17,26 @@ Siga **na ordem** e valide cada passo antes de ir para o próximo.
 
 | Caminho | Para que serve |
 |---|---|
-| `backend/supabase/migrations/0001…0006_*.sql` | Cria o banco: tabelas, regras de segurança (RLS), triggers |
-| `backend/supabase/tests/rls.test.sql` | Teste de segurança com 2 usuários fictícios |
-| `backend/js/config/supabase-config.js` | **Você preenche**: URL e chave pública |
-| `frontend/js/config/defaults.js` | Valores padrão do app em um lugar só |
-| `frontend/js/session.js` | Liga a tela aos serviços; carregado de forma isolada pelo `app.js` |
-| `backend/js/services/*.js` | Camada de serviços (auth, perfil, preferências, favoritos, sync, caches) |
-| `frontend/js/modules/account-ui.js`, `favorites-ui.js` | Janela de conta e lista de favoritos |
-| `frontend/js/modules/metronome-prefs.js` | Ponte entre o **metrônomo** e as preferências sincronizadas (não altera o código do metrônomo) |
-| `backend/js/utils/*.js` | Validações, tradução de erros, tipos de favorito |
-| `frontend/css/account.css` | Estilo da conta e dos favoritos |
+| `supabase/migrations/0001…0006_*.sql` | Cria o banco: tabelas, regras de segurança (RLS), triggers |
+| `supabase/tests/rls.test.sql` | Teste de segurança com 2 usuários fictícios |
+| `js/config/supabase-config.js` | **Você preenche**: URL e chave pública |
+| `js/config/defaults.js` | Valores padrão do app em um lugar só |
+| `js/backend.js` | Liga tudo; carregado de forma isolada pelo `app.js` |
+| `js/services/*.js` | Camada de serviços (auth, perfil, preferências, favoritos, sync, caches) |
+| `js/modules/account-ui.js`, `favorites-ui.js` | Janela de conta e lista de favoritos |
+| `js/modules/metronome-prefs.js` | Ponte entre o **metrônomo** e as preferências sincronizadas (não altera o código do metrônomo) |
+| `js/utils/*.js` | Validações, tradução de erros, tipos de favorito |
+| `css/account.css` | Estilo da conta e dos favoritos |
 | `tests/*.test.mjs`, `package.json` | Testes automáticos (opcional) |
 
 **Arquivos ALTERADOS (só acréscimos, nada removido)**
 
 | Arquivo | O que mudou |
 |---|---|
-| `frontend/index.html` | + link do `account.css`; + botão de conta e status no topo; + botão "Favoritar"; + painel "Meus favoritos" |
-| `frontend/js/app.js` | + `getPreferences()`, `applyPreferences()`, uma chamada `notifyBackend()` no fim do `updateApp()`, um `watchMetronome(...)` logo após o `initMetronome()` e o carregamento da sessão. "Restaurar padrão" agora lê `defaults.js` (mesmos valores de antes) |
+| `index.html` | + link do `account.css`; + botão de conta e status no topo; + botão "Favoritar"; + painel "Meus favoritos" |
+| `js/app.js` | + `getPreferences()`, `applyPreferences()`, uma chamada `notifyBackend()` no fim do `updateApp()`, um `watchMetronome(...)` logo após o `initMetronome()` e o carregamento do backend. "Restaurar padrão" agora lê `defaults.js` (mesmos valores de antes) |
 
-Esta versão foi montada **sobre o front com o metrônomo** (`frontend/css/metronome.css` e `frontend/js/modules/metronome/*`). Você pode usar a pasta inteira, ou aplicar só os itens acima na sua pasta atual.
+Esta versão foi montada **sobre o seu front com o metrônomo** (`css/metronome.css` e `js/modules/metronome/*` estão exatamente como você enviou, sem nenhuma alteração). Você pode usar a pasta inteira, ou aplicar só os itens acima na sua pasta atual.
 
 **Não é preciso rodar nenhuma migration nova para o metrônomo:** as configurações dele (BPM, compasso e subdivisão) ficam na coluna `extra` (jsonb) de `user_preferences`, que já existe desde a migration `0003`.
 
@@ -51,7 +51,7 @@ Esta versão foi montada **sobre o front com o metrônomo** (`frontend/css/metro
 ## 3. Criar o banco (rodar o SQL)
 
 1. No painel: **SQL Editor → New query**.
-2. Abra `backend/supabase/migrations/0001_helpers.sql`, copie **todo** o conteúdo, cole e clique em **Run**. Deve aparecer *Success*.
+2. Abra `supabase/migrations/0001_helpers.sql`, copie **todo** o conteúdo, cole e clique em **Run**. Deve aparecer *Success*.
 3. Repita **na ordem** com `0002`, `0003`, `0004`, `0005` e `0006`.
 4. Confira em **Table Editor**: devem existir `profiles`, `user_preferences` e `favorites`, cada uma com o selo **RLS enabled**.
 
@@ -59,7 +59,7 @@ Esta versão foi montada **sobre o front com o metrônomo** (`frontend/css/metro
 
 ## 4. Validar a segurança (RLS)
 
-1. Em **SQL Editor → New query**, cole `backend/supabase/tests/rls.test.sql` e clique **Run**.
+1. Em **SQL Editor → New query**, cole `supabase/tests/rls.test.sql` e clique **Run**.
 2. **Passou** = terminou sem erro. Em caso de falha aparece `FALHA: ...` dizendo o que vazou.
 3. O teste roda dentro de `begin … rollback`: não deixa dados. Se der erro no meio, rode sozinho: `rollback;`.
 
@@ -70,7 +70,7 @@ O teste confirma, entre outras coisas, que o usuário A não enxerga nem altera 
 Em **Authentication**:
 
 1. **URL Configuration**
-   - **Site URL:** `http://127.0.0.1:5500` (porta do Live Server; confira a sua). A página fica em `http://127.0.0.1:5500/frontend/index.html`.
+   - **Site URL:** `http://127.0.0.1:5500` (porta do Live Server; confira a sua).
    - **Redirect URLs:** adicione `http://127.0.0.1:5500/**` e `http://localhost:5500/**`.
    - Sem isso, os links de e-mail (confirmar cadastro, recuperar senha) não voltam para o app.
 2. **Sign In / Providers → Email**
@@ -80,12 +80,12 @@ Em **Authentication**:
 ## 6. Conectar o app
 
 1. **Project Settings → API Keys**: copie a **Project URL** e a chave **publishable** (ou **anon**).
-2. Abra `backend/js/config/supabase-config.js` e substitua os dois textos `COLE_AQUI...`.
+2. Abra `js/config/supabase-config.js` e substitua os dois textos `COLE_AQUI...`.
 3. **Nunca** use a `service_role`/secret key aqui.
 
 ## 7. Rodar
 
-1. Abra a pasta do projeto no VS Code e rode `frontend/index.html` com **Live Server** (a raiz servida precisa ser a pasta do projeto, não só `frontend/`, porque a página importa arquivos de `backend/`). A URL precisa ser a mesma cadastrada no passo 5.
+1. Abra a pasta no VS Code e rode `index.html` com **Live Server** (ele precisa ser aberto pela mesma URL cadastrada no passo 5).
 2. Abra o console (**F12**). Não deve haver erros em vermelho.
 
 ## 8. Checklist de validação real
@@ -107,7 +107,7 @@ Em **Authentication**:
 
 **Local-first.** A tela lê e escreve num cache local (`localStorage`); o servidor é sincronizado por baixo. O app nunca "trava esperando a internet" e continua funcionando sem login, como antes.
 
-**Tudo isolado.** O `frontend/js/app.js` carrega `session.js` com `import()` dinâmico dentro de `.catch`. Se o CDN cair ou o Supabase não estiver configurado, só a conta e a sincronização deixam de funcionar; o braço continua intacto.
+**Tudo isolado.** O `app.js` carrega o backend com `import()` dinâmico dentro de `.catch`. Se o CDN cair ou o Supabase não estiver configurado, só o backend deixa de funcionar; o Fretboard continua intacto.
 
 **RLS + privilégios mínimos.** Cada tabela tem RLS ligado e 3–4 policies "só o dono". Além disso revogamos tudo do papel `anon` e concedemos só as colunas necessárias ao `authenticated`. São duas camadas: se uma policy for esquecida no futuro, o privilégio ainda barra.
 
@@ -115,7 +115,7 @@ Em **Authentication**:
 
 **Triggers com `security definer` + `search_path = ''`.** O trigger que cria o perfil precisa de poderes que o usuário novo não tem. Por isso revogamos a execução direta e travamos o `search_path`, que é a forma segura de fazer isso.
 
-**Favoritos genéricos.** Uma tabela com `item_type` + `item_key` + `payload`. Para suportar acordes, basta registrar o tipo em `backend/js/utils/favorite-types.js`: **nenhum SQL novo**. O payload é validado antes de ser aplicado, porque vem de fora.
+**Favoritos genéricos.** Uma tabela com `item_type` + `item_key` + `payload`. Para suportar acordes, basta registrar o tipo em `js/utils/favorite-types.js`: **nenhum SQL novo**. O payload é validado antes de ser aplicado, porque vem de fora.
 
 **Exclusão suave (lápide).** Remover um favorito marca `deleted_at` em vez de apagar a linha, para o aparelho que estava offline descobrir a remoção depois. Sem isso o item "ressuscitaria".
 
@@ -144,7 +144,7 @@ Em **Authentication**:
 
 | Sintoma | Causa provável |
 |---|---|
-| Botão "Entrar" abre "Conta indisponível" | `backend/js/config/supabase-config.js` ainda com `COLE_AQUI` |
+| Botão "Entrar" abre "Conta indisponível" | `supabase-config.js` ainda com `COLE_AQUI` |
 | `Invalid API key` | Chave copiada errada/com espaço |
 | Link do e-mail abre página que não carrega o login | URL não está em **Redirect URLs** |
 | `permission denied` / `42501` | Migration não rodou por completo; reexecute o teste de RLS |

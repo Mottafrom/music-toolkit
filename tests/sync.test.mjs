@@ -57,17 +57,17 @@ let n = 0;
 async function makeDevice(server) {
   globalThis.localStorage = makeStorage();
   const tag = `?d=${++n}`;
-  const store = await import(`../backend/js/services/favorites-store.js${tag}`);
-  const prefsStore = await import(`../backend/js/services/preferences-store.js${tag}`);
+  const store = await import(`../js/services/favorites-store.js${tag}`);
+  const prefsStore = await import(`../js/services/preferences-store.js${tag}`);
   // O sync-service importa os stores SEM query; para isolar, geramos uma cópia que aponta para os stores deste aparelho.
   const { readFileSync } = await import("node:fs");
   const { fileURLToPath } = await import("node:url");
-  const path = fileURLToPath(new URL("../backend/js/services/sync-service.js", import.meta.url));
+  const path = fileURLToPath(new URL("../js/services/sync-service.js", import.meta.url));
   let code = readFileSync(path, "utf8")
-    .replace('"./favorites-store.js"', JSON.stringify(new URL(`../backend/js/services/favorites-store.js${tag}`, import.meta.url).href))
-    .replace('"./preferences-store.js"', JSON.stringify(new URL(`../backend/js/services/preferences-store.js${tag}`, import.meta.url).href))
-    .replace('"../utils/validators.js"', JSON.stringify(new URL("../backend/js/utils/validators.js", import.meta.url).href))
-    .replace('"../utils/errors.js"', JSON.stringify(new URL("../backend/js/utils/errors.js", import.meta.url).href));
+    .replace('"./favorites-store.js"', JSON.stringify(new URL(`../js/services/favorites-store.js${tag}`, import.meta.url).href))
+    .replace('"./preferences-store.js"', JSON.stringify(new URL(`../js/services/preferences-store.js${tag}`, import.meta.url).href))
+    .replace('"../utils/validators.js"', JSON.stringify(new URL("../js/utils/validators.js", import.meta.url).href))
+    .replace('"../utils/errors.js"', JSON.stringify(new URL("../js/utils/errors.js", import.meta.url).href));
   const sync = await import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
 
   let ui = { root: "E", scaleId: "minor", tuningId: "standard", fretCount: 12, scaleOnly: false, selectionMode: "single" };

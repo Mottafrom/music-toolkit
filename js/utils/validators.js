@@ -1,15 +1,13 @@
 // Validação no cliente. Serve para UX (mensagens claras) e para NÃO confiar cegamente
 // em dados vindos do servidor/cache. A validação que realmente protege fica no banco
 // (constraints + RLS) — esta aqui é a primeira camada, não a única.
-// Os catálogos musicais ficam no frontend (fonte única). A validação importa de lá
-// para não existir uma segunda lista de notas, escalas ou afinações.
-import { CHROMATIC_NOTES } from "../../../frontend/js/data/notes.js";
-import { SCALES } from "../../../frontend/js/data/scales-data.js";
-import { TUNINGS } from "../../../frontend/js/data/tunings.js";
+import { CHROMATIC_NOTES } from "../data/notes.js";
+import { SCALES } from "../data/scales-data.js";
+import { TUNINGS } from "../data/tunings.js";
 import {
   DEFAULT_PREFERENCES, DEFAULT_METRONOME, METRONOME_LIMITS, METRONOME_METERS, METRONOME_SUBDIVISIONS,
   FRET_OPTIONS, SELECTION_MODES, ACCIDENTALS
-} from "../../../frontend/js/config/defaults.js";
+} from "../config/defaults.js";
 
 // Object.hasOwn evita que chaves como "__proto__" ou "constructor" passem como IDs válidos.
 const hasId = (obj, id) => typeof id === "string" && Object.hasOwn(obj, id);

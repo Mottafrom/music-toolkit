@@ -1,21 +1,17 @@
-// Liga a página aos serviços de conta, favoritos e sincronização.
-// É carregado de forma DINÂMICA pelo app.js:
-//     import("./session.js").then(...).catch(...)
+// Ponto de entrada do backend. É carregado de forma DINÂMICA pelo app.js:
+//     import("./backend.js").then(...).catch(...)
 // Assim, se a internet/CDN falhar ou o Supabase não estiver configurado,
-// o braço e o metrônomo continuam funcionando.
-//
-// Este arquivo fica no frontend porque mexe na tela. A conversa com o
-// banco fica em backend/js/services.
+// o app original continua funcionando (nada do que já existia depende disto).
 //
 // Responsabilidades:
 //   1. restaurar as últimas preferências deste aparelho;
 //   2. ligar a interface de favoritos (funciona sempre, mesmo sem login);
 //   3. se o Supabase estiver configurado: login, perfil e sincronização.
-import { isSupabaseConfigured } from "../../backend/js/config/supabase-config.js";
+import { isSupabaseConfigured } from "./config/supabase-config.js";
 import { DEFAULT_PREFERENCES } from "./config/defaults.js";
-import * as prefsStore from "../../backend/js/services/preferences-store.js";
-import { createSyncService } from "../../backend/js/services/sync-service.js";
-import { normalizePreferences } from "../../backend/js/utils/validators.js";
+import * as prefsStore from "./services/preferences-store.js";
+import { createSyncService } from "./services/sync-service.js";
+import { normalizePreferences } from "./utils/validators.js";
 import { createAccountUI } from "./modules/account-ui.js";
 import { createFavoritesUI } from "./modules/favorites-ui.js";
 
@@ -63,10 +59,10 @@ export async function initBackend({ getPreferences, applyPreferences }) {
   if (isSupabaseConfigured()) {
     try {
       const [auth, profile, prefs, favs] = await Promise.all([
-        import("../../backend/js/services/auth-service.js"),
-        import("../../backend/js/services/profile-service.js"),
-        import("../../backend/js/services/preferences-service.js"),
-        import("../../backend/js/services/favorites-service.js")
+        import("./services/auth-service.js"),
+        import("./services/profile-service.js"),
+        import("./services/preferences-service.js"),
+        import("./services/favorites-service.js")
       ]);
       services = { auth, profile, prefs, favs };
     } catch (err) {

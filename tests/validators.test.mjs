@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizePreferences, normalizeMetronome, validateEmail, validatePassword, validateUsername } from "../backend/js/utils/validators.js";
-import { getFavoriteType } from "../backend/js/utils/favorite-types.js";
+import { normalizePreferences, normalizeMetronome, validateEmail, validatePassword, validateUsername } from "../js/utils/validators.js";
+import { getFavoriteType } from "../js/utils/favorite-types.js";
 
 test("normalizePreferences troca valores inválidos pelos padrões", () => {
   const p = normalizePreferences({ root: "H", scaleId: "__proto__", tuningId: "constructor", fretCount: 99, scaleOnly: "sim", selectionMode: "x" });

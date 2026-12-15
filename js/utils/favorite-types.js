@@ -4,8 +4,8 @@
 // Cada tipo sabe: construir o favorito a partir do estado atual (build),
 // validar um payload vindo do servidor/cache antes de aplicá-lo (parse)
 // e descrevê-lo na lista (describe).
-import { SCALES } from "../../../frontend/js/data/scales-data.js";
-import { TUNINGS } from "../../../frontend/js/data/tunings.js";
+import { SCALES } from "../data/scales-data.js";
+import { TUNINGS } from "../data/tunings.js";
 import { normalizePreferences } from "./validators.js";
 
 export const FAVORITE_TYPES = {
