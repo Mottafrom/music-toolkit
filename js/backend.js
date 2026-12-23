@@ -8,7 +8,6 @@
 //   2. ligar a interface de favoritos (funciona sempre, mesmo sem login);
 //   3. se o Supabase estiver configurado: login, perfil e sincronização.
 import { isSupabaseConfigured } from "./config/supabase-config.js";
-import { DEFAULT_PREFERENCES } from "./config/defaults.js";
 import * as prefsStore from "./services/preferences-store.js";
 import { createSyncService } from "./services/sync-service.js";
 import { normalizePreferences } from "./utils/validators.js";
@@ -23,9 +22,7 @@ const byId = id => document.getElementById(id);
  * @param {(prefs:object) => void} app.applyPreferences  aplica preferências nos controles e re-renderiza
  */
 export async function initBackend({ getPreferences, applyPreferences }) {
-  // "accidental" (sustenido/bemol) ainda não tem controle na tela; é só repassado.
-  let accidental = DEFAULT_PREFERENCES.accidental;
-  const uiPreferences = () => ({ ...normalizePreferences(getPreferences()), accidental });
+  const uiPreferences = () => normalizePreferences(getPreferences());
 
   let currentUserId = null;
   let sync = null;
@@ -36,7 +33,6 @@ export async function initBackend({ getPreferences, applyPreferences }) {
   const saved = prefsStore.get();
   if (saved.values) {
     const restored = normalizePreferences(saved.values);
-    accidental = restored.accidental;
     // O metrônomo já restaura os próprios ajustes (localStorage dele): não os aplicamos aqui,
     // para um valor antigo nunca sobrescrever o que ele guardou.
     applyPreferences({ ...restored, metronome: null });
@@ -82,7 +78,6 @@ export async function initBackend({ getPreferences, applyPreferences }) {
 
   // Aplica preferências vindas do servidor sem gerar eco (não reenvia o que acabou de receber).
   function applyRemotePreferences(prefs) {
-    accidental = prefs.accidental;
     if (JSON.stringify(prefs) !== lastSerialized) {
       applying = true; // durante isto, as notificações da tela NÃO contam como edição do usuário
       try { applyPreferences(prefs); } finally { applying = false; }

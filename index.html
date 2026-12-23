@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/fretboard.css">
   <link rel="stylesheet" href="css/metronome.css">
   <link rel="stylesheet" href="css/account.css">
+  <link rel="stylesheet" href="css/chords.css">
 </head>
 <body>
   <div class="app-shell">
@@ -25,14 +26,14 @@
       <nav class="main-nav" aria-label="Navegação principal">
         <a class="nav-link active" href="#fretboard"><span>⌗</span> Fretboard</a>
         <a class="nav-link" href="#scales"><span>◉</span> Scales <em>Em breve</em></a>
-        <a class="nav-link" href="#chords"><span>♬</span> Chords <em>Em breve</em></a>
+        <a class="nav-link" href="#harmonic-panel"><span>♬</span> Chords</a>
         <a class="nav-link" href="#theory"><span>◈</span> Music Theory <em>Em breve</em></a>
       </nav>
 
       <div class="sidebar-bottom">
         <div class="sidebar-note">
           <span class="status-dot"></span>
-          <div><strong>Versão 0.2</strong><small>Braço interativo</small></div>
+          <div><strong id="app-version">Versão 0.9.1</strong><small>Braço, acordes e metrônomo</small></div>
         </div>
         <p>Feito para estudar, consultar e entender música.</p>
       </div>
@@ -78,17 +79,8 @@
           </label>
           <label class="field"><span>Escala</span>
             <select id="scale-select">
-              <option value="all">Todas as notas</option>
-              <option value="major">Maior (Jônica)</option>
+              <!-- A lista completa é gerada por js/app.js a partir de js/data/scales-data.js -->
               <option value="minor" selected>Menor natural (Eólica)</option>
-              <option value="minorPentatonic">Pentatônica menor</option>
-              <option value="majorPentatonic">Pentatônica maior</option>
-              <option value="blues">Blues</option>
-              <option value="dorian">Dórico</option>
-              <option value="phrygian">Frígio</option>
-              <option value="lydian">Lídio</option>
-              <option value="mixolydian">Mixolídio</option>
-              <option value="locrian">Lócrio</option>
             </select>
           </label>
           <label class="field"><span>Afinação</span>
@@ -106,6 +98,13 @@
               <option value="24">24 casas</option>
             </select>
           </label>
+          <label class="field"><span>Notação</span>
+            <select id="accidental-select">
+              <option value="auto" selected>Automático (correto por escala)</option>
+              <option value="sharp">♯ Sustenidos (A#)</option>
+              <option value="flat">♭ Bemóis (Bb)</option>
+            </select>
+          </label>
         </div>
       </section>
 
@@ -119,6 +118,13 @@
                 <option value="multiple">Múltipla</option>
               </select>
             </label>
+            <label class="mode-field">Visual
+              <select id="board-style" aria-label="Visual do braço">
+                <option value="wood" selected>Madeira</option>
+                <option value="simple">Simples (diagrama)</option>
+              </select>
+            </label>
+            <label class="toggle-label"><input type="checkbox" id="show-dots"> <span>Marcações das casas</span></label>
             <label class="toggle-label"><input type="checkbox" id="scale-only"> <span>Somente notas da escala</span></label>
             <button class="text-button" id="clear-selection" type="button">Limpar seleção</button>
             <button class="icon-button" id="show-all" type="button" title="Mostrar todas as notas" aria-label="Mostrar todas as notas">◎</button>
@@ -132,6 +138,7 @@
           <span><i class="legend-dot scale"></i> Nota da escala</span>
           <span><i class="legend-dot muted"></i> Fora da escala</span>
           <span><i class="legend-dot selected-legend"></i> Selecionada</span>
+          <span><i class="legend-dot chord-legend"></i> Acorde destacado</span>
           <span><i class="legend-dot octave-legend"></i> Mesma nota em outras oitavas</span>
         </div>
       </section>
@@ -147,6 +154,20 @@
           <div><span>INTERVALO</span><strong id="selected-interval">—</strong></div>
           <div><span>RELAÇÃO COM A ESCALA</span><strong id="selected-scale-status">—</strong></div>
         </div>
+        <div class="chord-result" id="chord-result">
+          <span>ACORDE FORMADO PELAS NOTAS SELECIONADAS</span>
+          <strong id="chord-name">—</strong>
+          <small id="chord-detail">Escolha o modo de seleção Múltipla e clique em 3 ou mais notas para descobrir o acorde.</small>
+        </div>
+      </section>
+
+      <section class="panel harmonic-panel" id="harmonic-panel" aria-labelledby="harmonic-title">
+        <div class="selection-heading">
+          <div><p class="eyebrow">CAMPO HARMÔNICO</p><h2 id="harmonic-title">Campo harmônico</h2></div>
+          <button class="text-button" id="clear-chord-highlight" type="button" hidden>Limpar destaque</button>
+        </div>
+        <p class="muted-copy" id="harmonic-hint"></p>
+        <div class="harmonic-grid" id="harmonic-grid"></div>
       </section>
 
       <section class="info-grid">
@@ -187,14 +208,21 @@
           <p class="eyebrow">FERRAMENTA DE ESTUDO</p>
           <h2 id="metronome-title">Metrônomo</h2>
         </div>
-        <button class="metronome-close" id="metronome-close" type="button" aria-label="Fechar metrônomo" title="Fechar">×</button>
+        <div class="metronome-header-actions">
+          <button class="metronome-close" id="metronome-minimize" type="button" aria-label="Minimizar em balão (o som continua)" title="Minimizar em balão">–</button>
+          <button class="metronome-close" id="metronome-close" type="button" aria-label="Fechar metrônomo" title="Fechar (para o som)">×</button>
+        </div>
       </header>
 
       <div class="metronome-tempo">
         <label for="metronome-bpm">VELOCIDADE</label>
-        <div class="metronome-bpm-value"><output id="metronome-bpm-output" for="metronome-bpm">120</output><span>BPM</span></div>
-        <input id="metronome-bpm" type="range" min="40" max="240" step="1" value="120">
-        <div class="metronome-range"><span>40</span><span>240</span></div>
+        <div class="metronome-bpm-value">
+          <button class="metronome-step" id="metronome-bpm-minus" type="button" aria-label="Diminuir 1 BPM (Shift: 10)">−</button>
+          <output id="metronome-bpm-output" for="metronome-bpm">120</output><span>BPM</span>
+          <button class="metronome-step" id="metronome-bpm-plus" type="button" aria-label="Aumentar 1 BPM (Shift: 10)">+</button>
+        </div>
+        <input id="metronome-bpm" type="range" min="40" max="500" step="1" value="120">
+        <div class="metronome-range"><span>40</span><span>500</span></div>
       </div>
 
       <div class="metronome-options">
@@ -203,7 +231,16 @@
             <option value="2/4">2/4</option>
             <option value="3/4">3/4</option>
             <option value="4/4" selected>4/4</option>
+            <option value="5/4">5/4</option>
+            <option value="7/4">7/4</option>
+            <option value="2/2">2/2</option>
+            <option value="3/8">3/8</option>
             <option value="6/8">6/8</option>
+            <option value="9/8">9/8</option>
+            <option value="12/8">12/8</option>
+            <option value="5/8:3+2">5/8 (3+2)</option>
+            <option value="7/8:2+2+3">7/8 (2+2+3)</option>
+            <option value="custom" id="metronome-meter-custom" data-custom>Personalizado…</option>
           </select>
         </label>
         <label class="field" for="metronome-subdivision"><span>Subdivisão</span>
@@ -216,6 +253,24 @@
         </label>
       </div>
 
+      <div class="metronome-custom" id="metronome-custom" hidden>
+        <label class="field"><span>Tempos</span>
+          <input type="number" id="metronome-numerator" min="1" max="32" value="7" inputmode="numeric">
+        </label>
+        <label class="field"><span>Figura</span>
+          <select id="metronome-denominator">
+            <option value="2">2 (mínima)</option>
+            <option value="4">4 (semínima)</option>
+            <option value="8" selected>8 (colcheia)</option>
+            <option value="16">16 (semicolcheia)</option>
+          </select>
+        </label>
+        <label class="field metronome-groups-field"><span>Grupos (opcional)</span>
+          <input type="text" id="metronome-groups" placeholder="ex.: 2+2+3" maxlength="40" autocomplete="off">
+        </label>
+        <p class="metronome-custom-error" id="metronome-custom-error" role="alert" hidden></p>
+      </div>
+
       <div class="metronome-beats" id="metronome-beats" aria-label="Indicador visual das batidas">
         <span class="metronome-beat active">1</span><span class="metronome-beat">2</span>
         <span class="metronome-beat">3</span><span class="metronome-beat">4</span>
@@ -226,6 +281,12 @@
       </div>
       <p class="metronome-stage-note" id="metronome-stage-note">Pronto para começar. No compasso 6/8, o pulso considera dois tempos principais.</p>
     </section>
+  </div>
+
+  <!-- Balão: o metrônomo minimizado. Só mostra o pulso; não tem controles de edição. Arraste para mover. -->
+  <div class="metronome-balloon" id="metronome-balloon" role="group" aria-label="Metrônomo minimizado. Arraste para mover; setas do teclado também movem." tabindex="0" hidden>
+    <div class="metronome-balloon-beats" id="metronome-balloon-beats" aria-hidden="true"></div>
+    <button class="metronome-balloon-expand" id="metronome-balloon-expand" type="button" aria-label="Abrir o metrônomo" title="Abrir o metrônomo">⤢</button>
   </div>
 
   <script type="module" src="js/app.js"></script>

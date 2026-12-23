@@ -30,6 +30,18 @@ export function isMetronomePlaying() {
   return Boolean(byId("metronome-start")?.classList.contains("is-playing"));
 }
 
+// Seleciona o compasso na lista. Se não houver um pronto igual, usa a opção "Personalizado"
+// (marcada com data-custom no HTML), que passa a valer exatamente esse compasso.
+function selectMeter(select, meter) {
+  const preset = [...select.options].find(option => !("custom" in option.dataset) && option.value === meter);
+  if (preset) { select.value = preset.value; return true; }
+  const custom = select.querySelector("option[data-custom]");
+  if (!custom) return false;
+  custom.value = meter;
+  custom.selected = true;
+  return true;
+}
+
 /**
  * Aplica configurações vindas de fora (outro aparelho, favorito...).
  * - Só mexe no que realmente mudou (evita reiniciar compasso à toa).
@@ -47,8 +59,7 @@ export function applyMetronomeSettings(settings) {
     el.bpm.dispatchEvent(new Event("input", { bubbles: true }));
   }
   if (settings.meter !== current.meter) {
-    el.meter.value = settings.meter;
-    el.meter.dispatchEvent(new Event("change", { bubbles: true }));
+    if (selectMeter(el.meter, settings.meter)) el.meter.dispatchEvent(new Event("change", { bubbles: true }));
   }
   if (settings.subdivision !== current.subdivision) {
     el.subdivision.value = settings.subdivision;

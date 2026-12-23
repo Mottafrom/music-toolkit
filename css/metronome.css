@@ -39,3 +39,46 @@
 .metronome-tap:focus-visible, .metronome-start:focus-visible { outline: 2px solid #8bc8fa; outline-offset: 3px; }
 
 .metronome-beat.secondary-accent { border-color: #b99be8; background: #40345a; color: #eadfff; box-shadow: 0 0 0 4px #b99be818; }
+
+/* ---- v0.9: fonte, passos de BPM, compasso personalizado e balão ---- */
+/* O metrônomo fica FORA do .app-shell, então precisa declarar a própria fonte (antes caía em serifada). */
+.metronome-widget, .metronome-balloon { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.metronome-widget button, .metronome-widget input, .metronome-widget select, .metronome-balloon button { font-family: inherit; }
+.metronome-widget[hidden], .metronome-balloon[hidden] { display: none; }
+.metronome-widget .eyebrow { color: #8290a2; font-size: 10px; font-weight: 750; letter-spacing: .15em; margin: 0; }
+.metronome-widget .field { display: grid; gap: 8px; color: #94a1b2; font-size: 10px; font-weight: 650; }
+.metronome-widget .field select, .metronome-widget .field input { width: 100%; box-sizing: border-box; background: #101620; color: #e0e8f2; border: 1px solid #303c4c; border-radius: 8px; padding: 10px; font-size: 11px; min-width: 0; outline: none; }
+.metronome-widget .field select:focus, .metronome-widget .field input:focus { border-color: #69b6ed; }
+
+.metronome-header-actions { display: flex; gap: 7px; }
+.metronome-close { cursor: pointer; }
+.metronome-bpm-value { gap: 10px; align-items: center; }
+.metronome-step { width: 32px; height: 32px; border: 1px solid #354253; border-radius: 50%; background: #202a38; color: #c4d5e6; font-size: 18px; line-height: 1; cursor: pointer; flex: none; }
+.metronome-step:hover { background: #2a394b; }
+.metronome-step:focus-visible, .metronome-balloon-expand:focus-visible, .metronome-balloon:focus-visible { outline: 2px solid #8bc8fa; outline-offset: 3px; }
+.metronome-bpm-value output { min-width: 3ch; text-align: center; }
+
+.metronome-custom { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; margin-top: 14px; }
+.metronome-custom[hidden] { display: none; }
+.metronome-groups-field, .metronome-custom-error { grid-column: 1 / -1; }
+.metronome-custom-error { margin: 0; color: #f0a58f; font-size: 10px; line-height: 1.5; }
+.metronome-custom-error[hidden] { display: none; }
+
+.metronome-beats { flex-wrap: wrap; }
+.metronome-beats[data-count="some"] { gap: 7px; }
+.metronome-beats[data-count="some"] .metronome-beat { width: 30px; height: 30px; font-size: 10px; }
+.metronome-beats[data-count="many"] { gap: 5px; }
+.metronome-beats[data-count="many"] .metronome-beat { width: 24px; height: 24px; font-size: 9px; }
+
+/* Balão (metrônomo minimizado): só o desenho do pulso; arrastável. */
+.metronome-balloon { position: fixed; z-index: 1001; display: flex; align-items: center; gap: 9px; max-width: min(260px, calc(100vw - 16px)); padding: 10px 11px 10px 14px; border: 1px solid #42617d; border-radius: 999px; background: #1c3449; box-shadow: 0 12px 35px #000a; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.metronome-balloon.is-dragging { cursor: grabbing; box-shadow: 0 18px 45px #000c; }
+.metronome-balloon-beats { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; min-width: 0; }
+.metronome-beat.mini { width: 16px; height: 16px; border-width: 1px; font-size: 0; }
+.metronome-balloon-beats[data-count="some"] .metronome-beat.mini { width: 13px; height: 13px; }
+.metronome-balloon-beats[data-count="many"] { gap: 4px; }
+.metronome-balloon-beats[data-count="many"] .metronome-beat.mini { width: 10px; height: 10px; }
+.metronome-balloon:has(.metronome-balloon-beats[data-count="many"]) { border-radius: 22px; }
+.metronome-balloon-expand { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid #42617d; border-radius: 50%; background: #254663; color: #d9edff; font-size: 13px; line-height: 1; cursor: pointer; }
+.metronome-balloon-expand:hover { background: #315a78; }
+@media (max-width: 560px) { .metronome-custom { grid-template-columns: 1fr; } }

@@ -5,7 +5,7 @@ import { getFavoriteType } from "../js/utils/favorite-types.js";
 
 test("normalizePreferences troca valores inválidos pelos padrões", () => {
   const p = normalizePreferences({ root: "H", scaleId: "__proto__", tuningId: "constructor", fretCount: 99, scaleOnly: "sim", selectionMode: "x" });
-  assert.deepEqual(p, { root: "E", scaleId: "minor", tuningId: "standard", fretCount: 12, scaleOnly: false, selectionMode: "single", accidental: "sharp",
+  assert.deepEqual(p, { root: "E", scaleId: "minor", tuningId: "standard", fretCount: 12, scaleOnly: false, selectionMode: "single", accidental: "auto",
     metronome: { bpm: 120, meter: "4/4", subdivision: "quarter" } });
 });
 
@@ -42,11 +42,11 @@ test("favorito de escala: build/parse e rejeição de payload adulterado", () =>
 
 test("metrônomo: valores válidos são preservados e inválidos viram padrão", () => {
   assert.deepEqual(normalizeMetronome({ bpm: 90, meter: "6/8", subdivision: "triplet" }), { bpm: 90, meter: "6/8", subdivision: "triplet" });
-  assert.deepEqual(normalizeMetronome({ bpm: 999, meter: "7/4", subdivision: "x" }), { bpm: 120, meter: "4/4", subdivision: "quarter" });
+  assert.deepEqual(normalizeMetronome({ bpm: 99999, meter: "9/9", subdivision: "x" }), { bpm: 120, meter: "4/4", subdivision: "quarter" });
   assert.deepEqual(normalizeMetronome({ bpm: "abc" }), { bpm: 120, meter: "4/4", subdivision: "quarter" });
   assert.equal(normalizeMetronome({ bpm: 90.6 }).bpm, 91);          // arredonda
   assert.equal(normalizeMetronome({ bpm: 39 }).bpm, 120);           // abaixo do mínimo (40)
-  assert.equal(normalizeMetronome({ bpm: 240 }).bpm, 240);          // limite máximo válido
+  assert.equal(normalizeMetronome({ bpm: 500 }).bpm, 500);          // limite máximo válido
   assert.doesNotThrow(() => { normalizeMetronome(null); normalizeMetronome("x"); });
 });
 

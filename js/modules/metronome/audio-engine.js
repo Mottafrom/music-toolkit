@@ -1,3 +1,5 @@
+import { parseMeter, groupStarts } from "../../theory/meter.js";
+
 /** Motor de áudio do metrônomo. Usa o relógio do AudioContext para precisão. */
 export class MetronomeAudioEngine {
   constructor({ onBeat } = {}) {
@@ -44,8 +46,14 @@ export class MetronomeAudioEngine {
     }
   }
 
+  // Compasso atual já interpretado (aceita "4/4", "7/8", "7/8:2+2+3"...). Se vier algo inválido, usa 4/4.
+  getMeter() {
+    return parseMeter(this.config.meter) ?? parseMeter("4/4");
+  }
+
+  // Quantos "tempos" o BPM conta por compasso (nos compostos 6/8, 9/8, 12/8: um tempo = 3 colcheias).
   getBeatCount() {
-    return this.config.meter === "6/8" ? 2 : Number(this.config.meter.split("/")[0]);
+    return this.getMeter().pulses;
   }
 
   getSubdivisionCount() {
@@ -56,29 +64,34 @@ export class MetronomeAudioEngine {
     if (!this.audioContext || !this.isPlaying) return;
     while (this.nextNoteTime < this.audioContext.currentTime + this.scheduleAheadSeconds) {
       const beatIndex = this.currentBeat;
-      const isCompoundMeter = this.config.meter === "6/8";
+      const meter = this.getMeter();
+      const isCompoundMeter = meter.compound;
+      const starts = groupStarts(meter);
       const beatDuration = 60 / this.config.bpm;
       const subdivisionCount = this.getSubdivisionCount();
 
       if (isCompoundMeter) {
-        // Em 6/8, cada pulso principal (semínima pontuada) contém três colcheias.
-        // O BPM representa esses dois pulsos principais; os seis números são exibidos.
+        // Nos compostos (6/8, 9/8, 12/8), cada pulso principal (semínima pontuada) tem três colcheias.
+        // O BPM representa esses pulsos principais; os números exibidos são as colcheias.
         for (let eighth = 0; eighth < 3; eighth += 1) {
           const eighthStart = this.nextNoteTime + (beatDuration / 3) * eighth;
           for (let subdivision = 0; subdivision < subdivisionCount; subdivision += 1) {
             const noteTime = eighthStart + (beatDuration / 3 / subdivisionCount) * subdivision;
             const isMainAccent = beatIndex === 0 && eighth === 0 && subdivision === 0;
-            const isSecondaryAccent = beatIndex === 1 && eighth === 0 && subdivision === 0;
+            const isSecondaryAccent = beatIndex > 0 && eighth === 0 && subdivision === 0;
             this.scheduleClick(noteTime, isMainAccent ? "strong" : isSecondaryAccent ? "medium" : "normal");
           }
-          this.scheduleVisual(eighthStart, beatIndex * 3 + eighth, beatIndex === 0 && eighth === 0, beatIndex === 1 && eighth === 0);
+          this.scheduleVisual(eighthStart, beatIndex * 3 + eighth, beatIndex === 0 && eighth === 0, beatIndex > 0 && eighth === 0);
         }
       } else {
+        // Tempo 1 = acento forte. Com agrupamento (ex.: 7/8 = 2+2+3), o início de cada grupo = acento médio.
         const isAccent = beatIndex === 0;
+        const isGroupStart = !isAccent && meter.groups !== null && starts.has(beatIndex);
         for (let subdivision = 0; subdivision < subdivisionCount; subdivision += 1) {
           const noteTime = this.nextNoteTime + (beatDuration / subdivisionCount) * subdivision;
-          this.scheduleClick(noteTime, isAccent && subdivision === 0 ? "strong" : "normal");
-          if (subdivision === 0) this.scheduleVisual(noteTime, beatIndex, isAccent, false);
+          const kind = subdivision === 0 ? (isAccent ? "strong" : isGroupStart ? "medium" : "normal") : "normal";
+          this.scheduleClick(noteTime, kind);
+          if (subdivision === 0) this.scheduleVisual(noteTime, beatIndex, isAccent, isGroupStart);
         }
       }
 

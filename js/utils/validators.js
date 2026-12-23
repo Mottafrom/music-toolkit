@@ -4,8 +4,9 @@
 import { CHROMATIC_NOTES } from "../data/notes.js";
 import { SCALES } from "../data/scales-data.js";
 import { TUNINGS } from "../data/tunings.js";
+import { parseMeter } from "../theory/meter.js";
 import {
-  DEFAULT_PREFERENCES, DEFAULT_METRONOME, METRONOME_LIMITS, METRONOME_METERS, METRONOME_SUBDIVISIONS,
+  DEFAULT_PREFERENCES, DEFAULT_METRONOME, METRONOME_LIMITS, METRONOME_SUBDIVISIONS,
   FRET_OPTIONS, SELECTION_MODES, ACCIDENTALS
 } from "../config/defaults.js";
 
@@ -17,9 +18,10 @@ export function normalizeMetronome(input) {
   const src = input && typeof input === "object" ? input : {};
   const d = DEFAULT_METRONOME;
   const bpm = Math.round(Number(src.bpm));
+  const meter = parseMeter(src.meter); // aceita qualquer compasso válido, devolvido em forma canônica
   return {
     bpm: bpm >= METRONOME_LIMITS.bpmMin && bpm <= METRONOME_LIMITS.bpmMax ? bpm : d.bpm,
-    meter: METRONOME_METERS.includes(src.meter) ? src.meter : d.meter,
+    meter: meter ? meter.canonical : d.meter,
     subdivision: METRONOME_SUBDIVISIONS.includes(src.subdivision) ? src.subdivision : d.subdivision
   };
 }

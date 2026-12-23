@@ -17,7 +17,7 @@ Siga **na ordem** e valide cada passo antes de ir para o próximo.
 
 | Caminho | Para que serve |
 |---|---|
-| `supabase/migrations/0001…0006_*.sql` | Cria o banco: tabelas, regras de segurança (RLS), triggers |
+| `supabase/migrations/0001…0007_*.sql` | Cria o banco: tabelas, regras de segurança (RLS), triggers |
 | `supabase/tests/rls.test.sql` | Teste de segurança com 2 usuários fictícios |
 | `js/config/supabase-config.js` | **Você preenche**: URL e chave pública |
 | `js/config/defaults.js` | Valores padrão do app em um lugar só |

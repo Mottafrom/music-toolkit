@@ -5,11 +5,11 @@
 .panel-heading h2, .info-card h2 { font-size: 16px; margin: 6px 0 0; letter-spacing: -.02em; }
 .eyebrow { margin: 0; }
 .text-button { border: 0; background: transparent; color: #8ebfe8; font-size: 11px; padding: 7px; }
-.control-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.control-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
 .field { display: grid; gap: 8px; color: #94a1b2; font-size: 10px; font-weight: 650; }
 .field select { width: 100%; background: #101620; color: #e0e8f2; border: 1px solid #303c4c; border-radius: 8px; padding: 11px 10px; outline: none; font-size: 11px; min-width: 0; }
 .field select:focus { border-color: var(--accent); }
-.view-options { display: flex; align-items: center; gap: 13px; }
+.view-options { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 13px; }
 .toggle-label { color: #a8b3c1; display: flex; align-items: center; gap: 7px; font-size: 10px; white-space: nowrap; }
 .toggle-label input { accent-color: var(--accent-strong); }
 .icon-button { width: 31px; height: 31px; border: 1px solid #354253; color: #a9cdeb; background: #1c2836; border-radius: 8px; font-size: 17px; }

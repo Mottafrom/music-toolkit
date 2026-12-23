@@ -1,0 +1,21 @@
+/* Acorde formado pelas notas selecionadas */
+.chord-result { display: grid; gap: 6px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); background: #111822; border-radius: 9px; }
+.chord-result > span { color: #8290a2; font-size: 9px; font-weight: 750; letter-spacing: .1em; }
+.chord-result strong { color: #8bc8fa; font-size: 23px; line-height: 1.2; overflow-wrap: anywhere; }
+.chord-result small { color: #a8b3c1; font-size: 11px; line-height: 1.6; }
+
+/* Campo harmônico */
+.harmonic-panel { padding: 18px 20px; margin-top: 17px; }
+.harmonic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin-top: 14px; }
+.harmonic-grid:empty { display: none; }
+.harmonic-card { display: grid; gap: 8px; align-content: start; padding: 11px; border: 1px solid var(--line); background: #111822; border-radius: 10px; min-width: 0; }
+.harmonic-roman { color: #f0c477; font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.harmonic-chord { display: grid; gap: 3px; text-align: left; padding: 8px 9px; border: 1px solid #2c3949; border-radius: 8px; background: #172130; color: #e1eaf4; font-family: inherit; cursor: pointer; min-width: 0; }
+.harmonic-chord:hover { background: #1f2d40; border-color: #42617d; }
+.harmonic-chord strong { font-size: 14px; overflow-wrap: anywhere; }
+.harmonic-chord.seventh strong { font-size: 12px; color: #c4d5e6; }
+.harmonic-chord small { color: #8290a2; font-size: 10px; overflow-wrap: anywhere; }
+.harmonic-chord[aria-pressed="true"] { background: #254663; border-color: #8bc8fa; box-shadow: 0 0 0 2px #8bc8fa44; }
+.harmonic-chord:focus-visible { outline: 2px solid #8bc8fa; outline-offset: 2px; }
+@media (min-width: 1100px) { .harmonic-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .harmonic-panel { padding: 15px; } .harmonic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

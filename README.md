@@ -2,7 +2,7 @@
 
 Ferramenta de consulta musical feita com **HTML, CSS e JavaScript puro** (sem build, sem framework). Hoje tem um **Fretboard Explorer** (braço de guitarra interativo) e um **Metrônomo** flutuante. Opcionalmente, conta e sincronização entre aparelhos via **Supabase**.
 
-**Versão atual: 0.8.2**
+**Versão atual: 0.9.0**
 
 ---
 
@@ -35,11 +35,14 @@ Não precisa instalar nem configurar nada para usar o app. Sem Supabase, tudo fu
 ### Fretboard Explorer
 - Braço horizontal de guitarra com 6 cordas e 12, 15, 22 ou 24 casas.
 - Afinações: E Standard, Drop D e Eb Standard.
-- Escolha de **tônica** e **escala**: Maior, Menor natural, Pentatônicas, Blues e os modos Dórico, Frígio, Lídio, Mixolídio e Lócrio (ou "Todas as notas").
+- Escolha de **tônica** e **escala** (22 escalas, em grupos): Básicas (Maior, Menor natural, Pentatônicas, Blues), Modos (Dórico, Frígio, Lídio, Mixolídio, Lócrio) e Menos comuns (Menor harmônica e melódica, Frígio dominante, Lídio dominante, Super-lócria, Húngara menor, Harmônica dupla, Tons inteiros, Diminuta, Hirajoshi, In-sen, Iwato), ou "Todas as notas". A lista é gerada de `js/data/scales-data.js`.
 - Destaque da tônica e das notas da escala; opção de **mostrar só as notas da escala**.
 - **Seleção** de posições (única ou múltipla), com destaque da mesma nota em outras oitavas.
 - Painel de detalhes: nota, corda, casa, intervalo e se pertence à escala.
-- **Notação** das notas (novo na 0.8.2): Automático, ♯ Sustenidos ou ♭ Bemóis.
+- **Notação** das notas (0.8.2): Automático, ♯ Sustenidos ou ♭ Bemóis.
+- **Visual do braço** (0.8.3): **Madeira** ou **Simples** (fundo branco, linhas pretas, estilo diagrama), com opção **Marcações das casas** (bolinhas em 3, 5, 7, 9, 12 duplo, 15, 17, 19, 21 e 24 duplo, numa faixa abaixo das cordas). Fica salvo só neste aparelho (`js/config/view-settings.js`).
+- **Acorde pelas notas selecionadas** (0.9.0): no modo de seleção **Múltipla**, clique em notas do braço e o app diz o acorde (ex.: C E G Bb → **C7**). Se a nota mais grave não é a fundamental, mostra a inversão (**C/E**) e lista nomes alternativos (Am7 ou C6). Reconhece 27 tipos (maior, menor, 7, maj7, m7, dim, aug, sus, add9, 9, 7(♭9)...), com a notação escolhida.
+- **Campo harmônico** (0.9.0): para escalas de 7 notas, mostra os 7 graus com tríade e acorde com sétima (C Dm Em F G Am Bdim; Cmaj7 Dm7...), numeração romana e as notas de cada acorde. Clique em um acorde para **destacar suas notas no braço**.
 - **Favoritos** ("Meus favoritos"): salve uma combinação de tônica + escala e reabra com um clique.
 - "Restaurar padrão" volta tudo ao início.
 
@@ -56,10 +59,12 @@ Vale para o braço, a lista de notas, os detalhes, o título e a lista de tônic
 
 ### Metrônomo
 - Painel flutuante com motor de áudio (Web Audio API) e agendamento antecipado dos cliques.
-- BPM de 40 a 240, ajustável durante a execução.
-- Compassos 2/4, 3/4, 4/4 e 6/8 (no 6/8 o BPM representa os dois pulsos principais, e os tempos 1 e 4 são acentuados).
-- Subdivisões: semínimas, colcheias, semicolcheias e tercinas.
-- Indicador visual, Tap Tempo e acento na primeira batida.
+- **BPM de 40 a 500**, com controle deslizante e botões − / + (1 BPM por clique; Shift = 10) e Tap Tempo.
+- **Compassos prontos:** 2/4, 3/4, 4/4, 5/4, 7/4, 2/2, 3/8, 6/8, 9/8, 12/8, 5/8 (3+2) e 7/8 (2+2+3).
+- **Compasso personalizado:** de 1 a 32 tempos, figura 2, 4, 8 ou 16 e **grupos** opcionais (ex.: 11/8 = 3+3+3+2). O 1º tempo é o acento forte e o início de cada grupo, o acento médio.
+- O BPM vale para a figura do compasso (4 = semínima, 8 = colcheia...). Em 6/8, 9/8 e 12/8 (sem grupos) o BPM vale para a semínima pontuada, com acentos nos pulsos principais.
+- Subdivisões: semínimas, colcheias, semicolcheias e tercinas (os nomes se adaptam ao compasso).
+- **Modo balão:** o botão **–** minimiza o painel para uma bolinha com só o desenho do pulso. O som continua. A bolinha **arrasta** para qualquer canto (também com as setas do teclado) e a posição fica salva neste aparelho. Com ele minimizado nada é editável: clique em ⤢ para reabrir. O botão × fecha o painel e para o som.
 - O navegador pode pedir um clique em **Iniciar** para liberar o áudio.
 
 ---
@@ -106,17 +111,18 @@ music-toolkit/
 ├── css/                        Estilos, um arquivo por responsabilidade
 │   ├── reset.css  variables.css  layout.css  components.css
 │   ├── fretboard.css           Braço da guitarra
-│   ├── metronome.css           Metrônomo flutuante
+│   ├── metronome.css           Metrônomo flutuante e balão
+│   ├── chords.css              Acorde da seleção e campo harmônico
 │   └── account.css             Botão de conta, favoritos e janela de login
 │
 ├── js/
 │   ├── app.js                  Orquestra a tela (controles, braço, seleção)
 │   ├── backend.js              Liga o app ao Supabase (carregado de forma isolada)
-│   ├── config/                 defaults.js (valores padrão) e supabase-config.js
-│   ├── data/                   notes.js, scales-data.js, tunings.js
-│   ├── theory/                 scale-engine.js (notas da escala) e spelling.js (♯/♭)
-│   ├── modules/                fretboard, scales, account-ui, favorites-ui,
-│   │                           metronome-prefs e metronome/ (motor de áudio)
+│   ├── config/                 defaults.js, app-info.js (versão), view-settings.js, supabase-config.js
+│   ├── data/                   notes.js, scales-data.js, chords-data.js, tunings.js
+│   ├── theory/                 scale-engine.js, spelling.js (♯/♭), chords.js, meter.js (compassos)
+│   ├── modules/                fretboard, scales, chords-ui, account-ui, favorites-ui,
+│   │                           metronome-prefs e metronome/ (interface, balão e motor de áudio)
 │   ├── services/               supabase-client, auth, profile, preferences, favorites,
 │   │                           caches locais e sync-service
 │   └── utils/                  validators, errors e favorite-types
@@ -164,26 +170,29 @@ Roda os testes unitários (validações e lógica de sincronização) com o Node
 | 0.8.0 | Backend Supabase: conta, perfil, preferências, favoritos, sincronização e RLS. |
 | 0.8.1 | Correção do braço: as cordas apareciam em "escada" e sobrava uma 7ª linha; a moldura agora acompanha 22 e 24 casas. |
 | 0.8.2 | Seletor de **Notação** (Automático, ♯, ♭) e migração `0007_accidental_auto.sql`. |
+| 0.8.3 | Visual **Simples** do braço e **marcações das casas**. |
+| 0.9.0 | **Acorde pelas notas selecionadas**, **campo harmônico**, 12 escalas novas, **metrônomo** com 500 BPM, compassos personalizados e **modo balão**; braço se ajusta à largura da tela; versão da barra lateral e fonte do metrônomo corrigidas. Nenhum SQL novo. |
 
 ---
 
 ## Próximas etapas
 
-Combinadas, na ordem:
+Já feito: visual Madeira/Simples, notação ♯/♭, acorde pela seleção, campo harmônico, escalas novas, 500 BPM, compassos personalizados e balão do metrônomo.
 
-1. **Visual do braço:** modo **Madeira** (atual) e modo **Simples** (fundo branco, linhas pretas, estilo diagrama), com opção de **bolinhas de marcação das casas** (3, 5, 7, 9, 12 duplo, 15, 17, 19, 21, 24 duplo). *Falta confirmar onde ficam as bolinhas (no meio do braço ou numa faixa abaixo das cordas).*
-2. **Identificar acorde pelas notas selecionadas** (ex.: C E G Bb → C7).
-3. **Escalas menos comuns** (Hirajoshi, super-lócria etc.) e gerar as opções do seletor a partir dos dados, para que cada escala nova exija uma edição só.
-4. **Metrônomo (adiado):** até 500 BPM, compassos e divisões personalizados, e integração visual com o resto do app.
-5. Módulos de acordes e campo harmônico; favoritos de acordes.
-6. Opcional: reorganizar em `frontend/` e `backend/` e escrever uma documentação mais didática.
+Ideias para as próximas rodadas:
+
+1. **Favoritos de acordes** e do campo harmônico (basta registrar um tipo em `js/utils/favorite-types.js`).
+2. Acordes com 11ª e 13ª e mais inversões.
+3. Sincronizar o visual do braço e a posição do balão pela conta (hoje ficam só neste aparelho).
+4. Páginas próprias para Scales, Chords e Music Theory (a barra lateral ainda mostra "Em breve" em duas delas).
+5. Opcional: reorganizar em `frontend/` e `backend/` e escrever uma documentação mais didática.
 
 ---
 
 ## Limitações conhecidas
 
 - **O Supabase ainda não foi testado em um projeto real.** O backend foi validado com um banco PostgreSQL simulado e com testes de navegador usando um Supabase falso. Rode o teste de segurança (`rls.test.sql`) e os testes de login no seu projeto antes de confiar nele.
-- Em telas menores que ~1500 px, o braço com 24 casas precisa de rolagem horizontal interna.
+- O braço se ajusta à largura da tela. Com 24 casas, as notas precisam de pelo menos ~20 px por casa, então abaixo de ~950 px de largura (celulares e tablets pequenos) o braço ainda rola na horizontal. Com 12 casas ele cabe até no celular.
 - Em celulares, a página tem rolagem horizontal pela barra lateral (já existia na versão original).
-- O texto da barra lateral ainda mostra "Versão 0.2".
-- O botão do metrônomo usa fonte diferente do resto e pode cobrir o rodapé no fim da página.
+- O som do metrônomo a 500 BPM com subdivisões é rápido e os cliques se sobrepõem; é esperado.
+- O campo harmônico só existe para escalas de 7 notas. Pentatônicas, Blues, Tons inteiros, Diminuta e as japonesas mostram um aviso.

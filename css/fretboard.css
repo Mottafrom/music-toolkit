@@ -1,11 +1,11 @@
 .fretboard-scroll { overflow-x: auto; padding: 8px 2px 13px; }
-.fretboard { --fret-count: 12; min-width: max(790px, calc(45px + (var(--fret-count) + 1) * 47px)); display: grid; grid-template-columns: 43px repeat(calc(var(--fret-count) + 1), minmax(47px, 1fr)); position: relative; padding: 26px 0 24px; background: linear-gradient(180deg, #4a3326, #33241d 50%, #241b18); border: 1px solid #71523a; border-radius: 8px; box-shadow: inset 0 0 24px #100c0a; }
+.fretboard { --fret-count: 12; --cell-min: 47px; --marker: 27px; min-width: calc(45px + (var(--fret-count) + 1) * var(--cell-min)); display: grid; grid-template-columns: 43px repeat(calc(var(--fret-count) + 1), minmax(var(--cell-min), 1fr)); position: relative; padding: 26px 0 24px; background: linear-gradient(180deg, #4a3326, #33241d 50%, #241b18); border: 1px solid #71523a; border-radius: 8px; box-shadow: inset 0 0 24px #100c0a; }
 .fret-number { position: absolute; top: 7px; transform: translateX(-50%); color: #d0b99e; font-size: 9px; }
 .string-label { display: grid; place-items: center; color: #f0d8b6; font-size: 10px; font-weight: 800; z-index: 2; }
 .fret-cell { height: 39px; position: relative; display: grid; place-items: center; border-right: 2px solid #c2c5c3; z-index: 1; }
 .fret-cell::before { content: ""; position: absolute; left: -1px; right: -1px; top: 50%; height: var(--string-width, 1px); background: linear-gradient(90deg, #d3d3ca, #777d7d); box-shadow: 0 1px 2px #100c0a; z-index: -1; }
 .fret-cell:last-child { border-right: 0; }
-.note-marker { width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 800; color: #f3f6fa; background: #46586a; border: 1px solid #a0b1c2; box-shadow: 0 2px 5px #100b08; transition: opacity .15s, transform .15s; }
+.note-marker { width: var(--marker); height: var(--marker); border-radius: 50%; display: grid; place-items: center; font-size: max(7px, calc(var(--marker) * .33)); font-weight: 800; color: #f3f6fa; background: #46586a; border: 1px solid #a0b1c2; box-shadow: 0 2px 5px #100b08; transition: opacity .15s, transform .15s; }
 .note-marker.root { background: var(--root); color: #2a2015; border-color: #ffe0a8; }
 .note-marker.in-scale { background: #277d70; border-color: #8ed6c5; }
 .note-marker.outside { opacity: .18; background: #66717d; }
@@ -23,3 +23,29 @@
 .note-marker.same-note { box-shadow: 0 0 0 2px #9b83e8, 0 0 12px #9b83e8aa; }
 .note-marker.selected { background: #f0b75e; color: #21190e; border: 2px solid #fff0c9; box-shadow: 0 0 0 3px #f0b75e55, 0 0 16px #f0b75e99; transform: scale(1.12); opacity: 1; z-index: 3; }
 .note-marker.hidden { pointer-events: none; }
+
+/* Bolinhas de marcação das casas (faixa abaixo das cordas) */
+.fret-dot { position: absolute; bottom: 8px; width: 8px; height: 8px; border-radius: 50%; transform: translateX(-50%); background: #d0b99e; opacity: .85; pointer-events: none; }
+
+/* Visual "Simples": fundo branco e linhas pretas, estilo diagrama */
+.fretboard.fretboard-simple { background: #ffffff; border: 1px solid #1a1a1a; box-shadow: none; }
+.fretboard-simple .fret-number { color: #333333; }
+.fretboard-simple .string-label { color: #222222; }
+.fretboard-simple .fret-cell { border-right: 2px solid #111111; }
+.fretboard-simple .fret-cell:last-child { border-right: 0; }
+.fretboard-simple .fret-cell.open-string { border-right: 4px solid #111111; }
+.fretboard-simple .fret-cell::before { background: #111111; box-shadow: none; }
+.fretboard-simple .note-marker { box-shadow: none; border-color: #111111; }
+.fretboard-simple .note-marker.root { border-color: #111111; }
+.fretboard-simple .note-marker.in-scale { border-color: #111111; }
+.fretboard-simple .note-marker.outside { opacity: .55; background: #d9dde2; color: #333333; border-color: #888888; }
+.fretboard-simple .note-marker.selected { border: 2px solid #111111; box-shadow: 0 0 0 3px #f0b75e88; }
+.fretboard-simple .note-marker.same-note { box-shadow: 0 0 0 2px #7d62d9; }
+.fretboard-simple .fret-dot { background: #111111; opacity: .8; }
+
+/* Acorde destacado (campo harmônico): anel branco nas notas do acorde; as demais ficam mais discretas */
+.fretboard.has-chord-highlight .note-marker:not(.chord-tone):not(.selected) { opacity: .28; }
+.note-marker.chord-tone { opacity: 1; box-shadow: 0 0 0 3px #ffffff, 0 0 14px #ffffffaa; z-index: 2; }
+.fretboard-simple.has-chord-highlight .note-marker:not(.chord-tone):not(.selected) { opacity: .3; }
+.fretboard-simple .note-marker.chord-tone { box-shadow: 0 0 0 3px #111111, 0 0 0 5px #f0b75e; }
+.legend-dot.chord-legend { background: transparent; box-shadow: 0 0 0 2px #ffffff; }
